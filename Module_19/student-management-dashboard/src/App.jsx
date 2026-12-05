@@ -27,7 +27,6 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>🎓 Student Management Dashboard</h1>
-        <p>Manage students with Redux Toolkit</p>
       </header>
 
       <main className="app-main">
@@ -46,7 +45,7 @@ function App() {
 
       <footer className="app-footer">
         <p>
-          Built with React + Redux Toolkit · Open Redux DevTools to inspect state
+          Kawsar@2026     [ Built with React + Redux Toolkit ]
         </p>
       </footer>
     </div>

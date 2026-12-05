@@ -1,12 +1,14 @@
 import { createSlice, createAsyncThunk, nanoid } from '@reduxjs/toolkit'
-import { fetchStudentsFromAPI } from './studentAPI'
+// import { fetchMockStudentsFromAPI } from './studentMockAPI'
+import { fetchRealStudentsFromAPI } from './studentRealAPI'
 
 // Async thunk to fetch students from API
 export const fetchStudents = createAsyncThunk(
   'students/fetchStudents',
   async (_, { rejectWithValue }) => {
     try {
-      const data = await fetchStudentsFromAPI()
+      const data = await fetchRealStudentsFromAPI()
+      // const data = await fetchMockStudentsFromAPI()
       return data
     } catch (error) {
       return rejectWithValue(error.message || 'Failed to fetch students')

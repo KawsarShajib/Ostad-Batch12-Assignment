@@ -62,7 +62,7 @@ const MOCK_STUDENTS = [
 /**
  * Simulates an API call that fetches student data.
  */
-export const fetchStudentsFromAPI = async () => {
+export const fetchMockStudentsFromAPI = async () => {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 1200))
 
