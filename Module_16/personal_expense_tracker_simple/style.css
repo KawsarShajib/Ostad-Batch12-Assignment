@@ -216,6 +216,7 @@ th {
   cursor: pointer;
 }
 
+
 .delete-button {
   background: #dc3545;
 }
@@ -242,6 +243,7 @@ th {
 
 .edit-button {
   background: #28a745;
+  margin-right: 6px; 
 }
 
 
