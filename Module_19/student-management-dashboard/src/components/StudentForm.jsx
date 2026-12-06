@@ -21,6 +21,8 @@ function StudentForm({ editingStudent, onCancelEdit }) {
   const dispatch = useDispatch()
   const [formData, setFormData] = useState(emptyForm)
   const [errors, setErrors] = useState({})
+  const [showConfirm, setShowConfirm] = useState(false)      // for Add & Update
+  const [successMessage, setSuccessMessage] = useState('')    // success toast
 
   useEffect(() => {
     if (editingStudent) {
@@ -34,6 +36,16 @@ function StudentForm({ editingStudent, onCancelEdit }) {
       setFormData(emptyForm)
     }
   }, [editingStudent])
+
+  // Auto-hide success message after 3 seconds
+  useEffect(() => {
+    if (successMessage) {
+      const timer = setTimeout(() => {
+        setSuccessMessage('')
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [successMessage])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -66,24 +78,46 @@ function StudentForm({ editingStudent, onCancelEdit }) {
     e.preventDefault()
     if (!validate()) return
 
+    // Show confirmation for both Add and Update
+    setShowConfirm(true)
+  }
+
+  const confirmAction = () => {
     if (editingStudent) {
+      // Update student
       dispatch(
         updateStudent({
           id: editingStudent.id,
           ...formData,
         })
       )
+      setSuccessMessage(`Student "${formData.name}" updated successfully!`)
       onCancelEdit()
     } else {
+      // Add new student
       dispatch(addStudent(formData))
+      setSuccessMessage(`Student "${formData.name}" added successfully!`)
     }
 
     setFormData(emptyForm)
+    setShowConfirm(false)
+  }
+
+  const cancelAction = () => {
+    setShowConfirm(false)
   }
 
   return (
     <div className="card form-card">
       <h2>{editingStudent ? 'Edit Student' : 'Add New Student'}</h2>
+
+      {/* Success Message */}
+      {successMessage && (
+        <div className="success-toast">
+          ✅ {successMessage}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="student-form">
         <div className="form-group">
           <label htmlFor="name">Full Name</label>
@@ -93,7 +127,7 @@ function StudentForm({ editingStudent, onCancelEdit }) {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="e.g. Kawsar Ahmed"
+            placeholder="e.g. John Doe"
           />
           {errors.name && <span className="error-text">{errors.name}</span>}
         </div>
@@ -106,7 +140,7 @@ function StudentForm({ editingStudent, onCancelEdit }) {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="e.g. support@university.edu"
+            placeholder="e.g. john@university.edu"
           />
           {errors.email && <span className="error-text">{errors.email}</span>}
         </div>
@@ -160,6 +194,30 @@ function StudentForm({ editingStudent, onCancelEdit }) {
           )}
         </div>
       </form>
+
+      {/* Confirmation Modal (for both Add & Update) */}
+      {showConfirm && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <h3>
+              {editingStudent ? 'Confirm Update' : 'Confirm Add Student'}
+            </h3>
+            <p>
+              Are you sure you want to{' '}
+              {editingStudent ? 'update' : 'add'}{' '}
+              <strong>{formData.name}</strong>?
+            </p>
+            <div className="modal-actions">
+              <button className="btn btn-primary" onClick={confirmAction}>
+                {editingStudent ? 'Yes, Update' : 'Yes, Add Student'}
+              </button>
+              <button className="btn btn-secondary" onClick={cancelAction}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
