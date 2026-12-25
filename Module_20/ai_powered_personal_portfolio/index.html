@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kawsar Ahmed | FullStack Web Developer</title>
+<meta name="description" content="Portfolio of Kawsar Ahmed Shajib, FullStack web developer and designer.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.dataset.theme = saved;
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">
+    <img src="assets/logo_2.png" alt="Company Logo">
+  </a>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Education</a>
+    <a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span class="theme-label">Dark</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Kawsar Ahmed</h1>
+    <p class="role">A FullStack Web Developer. I do code and make content about it!</p>
+    <p>I build web applications with Python, Django and React, design interfaces that are easy to use, and share what I learn so others can build too.</p>
+    <p class="actions"><a class="btn" href="#contact">Hire me</a><a class="btn alt" href="#projects">View projects</a></p>
+  </div>
+  <figure class="photo">
+    <span>KA</span>
+    <img src="assets/profile.jpg" alt="Kawsar Ahmed" onerror="this.remove()">
+  </figure>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="grid">
+    <p>I’m Kawsar Ahmed Shajib, a FullStack web developer and designer. I like taking an idea from a rough sketch to a working product: planning the data, writing the backend and shaping the screens people use. Making content about code helps me understand it better and explain it simply.</p>
+    <div>
+      <h3>Background</h3><p>Trained in FullStack web development and design, with an interest in networking.</p>
+      <h3>Interests</h3><p>Web applications, UI design, AI features, networking and tech content.</p>
+      <h3>Career goal</h3><p>To grow into a FullStack engineer who ships reliable, useful products and mentors new developers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <!-- Edit data-level (0-100) to match your own self-rating -->
+  <div class="grid three">
+    <div class="card"><h3>Frontend</h3>
+      <label data-level="85">HTML &amp; CSS</label><label data-level="75">JavaScript</label><label data-level="70">React</label></div>
+    <div class="card"><h3>Backend</h3>
+      <label data-level="80">Python</label><label data-level="75">Django</label><label data-level="65">REST APIs &amp; SQL</label></div>
+    <div class="card"><h3>Design, tools &amp; networking</h3>
+      <label data-level="70">UI design</label><label data-level="75">Git &amp; GitHub</label><label data-level="65">Networking (CCNA)</label></div>
+  </div>
+</section>
+
+<section id="journey">
+  <h2>Education and experience</h2>
+  <!-- Replace every [bracketed] item with your real details -->
+  <div class="grid three">
+    <div><h3>Education</h3><ul class="line">
+      <li><b>[Degree / program]</b><br>[Institution], [years]</li>
+      <li><b>[Higher secondary]</b><br>[Institution], [year]</li></ul></div>
+    <div><h3>Experience</h3><ul class="line">
+      <li><b>[Job title]</b><br>[Company], [dates]<br>[What you built or improved]</li>
+      <li><b>[Internship role]</b><br>[Company], [dates]<br>[Your main task]</li></ul></div>
+    <div><h3>Training and certifications</h3><ul class="line">
+      <li><b>Full Stack Web Development with Python, Django, React &amp; AI</b><br>[Provider], [year]</li>
+      <li><b>CCNA</b><br>[Issuer or training centre], [year]</li></ul></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <!-- Sample projects: replace with your own and set the two links -->
+  <div class="grid three">
+    <article class="card"><h3>Online store</h3><p>A shop with product search, a cart, user accounts and an admin panel for orders.</p>
+      <p class="stack">Django, React, PostgreSQL</p><p><a href="https://github.com/">GitHub</a> <a href="#">Live demo</a></p></article>
+    <article class="card"><h3>Developer blog</h3><p>A blog for coding tutorials with categories, comments and a Markdown editor.</p>
+      <p class="stack">Python, Django, JavaScript</p><p><a href="https://github.com/">GitHub</a> <a href="#">Live demo</a></p></article>
+    <article class="card"><h3>AI bio writer</h3><p>A tool that turns a few facts about a person into a short, editable profile bio.</p>
+      <p class="stack">React, Django REST, AI API</p><p><a href="https://github.com/">GitHub</a> <a href="#">Live demo</a></p></article>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div>
+      <p>Have a role or a project in mind? Write to me.</p>
+      <p><a href="mailto:kawsar117@gmail.com">kawsar117@gmail.com</a></p>
+      <!-- Add your profile usernames to these links -->
+      <p class="social"><a href="https://linkedin.com/">LinkedIn</a><a href="https://github.com/">GitHub</a><a href="https://facebook.com/">Facebook</a><a href="https://twitter.com/">Twitter</a><a href="https://instagram.com/">Instagram</a></p>
+    </div>
+    <form id="form">
+      <label>Your name<input name="name" required></label>
+      <label>Your email<input name="email" type="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn">Open email draft</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Kawsar Ahmed Shajib</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
