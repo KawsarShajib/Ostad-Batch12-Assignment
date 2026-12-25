@@ -10,6 +10,10 @@
   --sheen: rgba(255, 255, 255, 0.45);
   --shadow: 0 2px 8px rgba(20, 33, 61, 0.08);
   --shadow-accent: 0 8px 18px rgba(31, 79, 216, 0.24);
+  --photo-glow:
+    0 0 0 3px var(--mark),
+    0 0 22px rgba(255, 200, 61, 0.55),
+    0 0 44px rgba(255, 200, 61, 0.28);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,6 +28,10 @@
     --sheen: rgba(255, 255, 255, 0.35);
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     --shadow-accent: 0 8px 20px rgba(143, 176, 255, 0.28);
+    --photo-glow:
+      0 0 0 3px var(--mark),
+      0 0 24px rgba(255, 200, 61, 0.5),
+      0 0 52px rgba(255, 200, 61, 0.25);
     color-scheme: dark;
   }
 }
@@ -38,6 +46,10 @@
   --sheen: rgba(255, 255, 255, 0.35);
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   --shadow-accent: 0 8px 20px rgba(143, 176, 255, 0.28);
+  --photo-glow:
+    0 0 0 3px var(--mark),
+    0 0 24px rgba(255, 200, 61, 0.5),
+    0 0 52px rgba(255, 200, 61, 0.25);
   color-scheme: dark;
 }
 * {
@@ -257,15 +269,15 @@ section {
 }
 .photo {
   position: relative;
-  aspect-ratio: 4/5;
+  aspect-ratio: 1 / 1;
   width: 100%;
   max-width: 340px;
   justify-self: center;
   display: grid;
   place-items: center;
   background: var(--card);
-  border-radius: 180px 180px 12px 12px;
-  box-shadow: 14px 14px 0 var(--mark);
+  border-radius: 50%;
+  box-shadow: var(--photo-glow);
   overflow: hidden;
 }
 .photo span {
@@ -291,7 +303,7 @@ section {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
-#journey .three {
+#education .three {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
   gap: 2rem;
 }
@@ -587,13 +599,13 @@ footer {
 /* Tablet */
 @media (max-width: 900px) {
   .three,
-  #journey .three {
+  #education .three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #journey .three {
+  #education .three {
     grid-auto-flow: dense;
   }
-  #journey .three > :nth-child(2) {
+  #education .three > :nth-child(2) {
     grid-column: 1 / -1;
   }
 }
@@ -602,10 +614,10 @@ footer {
   .hero,
   .grid,
   .three,
-  #journey .three {
+  #education .three {
     grid-template-columns: minmax(0, 1fr);
   }
-  #journey .three > :nth-child(2) {
+  #education .three > :nth-child(2) {
     grid-column: auto;
   }
   .hero {

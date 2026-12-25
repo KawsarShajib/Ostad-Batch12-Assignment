@@ -29,17 +29,17 @@ A single-page personal portfolio for **Kawsar Ahmed Shajib**, a FullStack web de
 
 Keep all of these working when changing anything.
 
-| ID | Feature | Where it lives |
-|----|---------|----------------|
-| F01 | Organized, reusable structure | folder layout above |
-| F02 | Hero: name, title, photo, AI-written intro, CTA buttons | `#home` |
-| F03 | About: introduction, background, interests, goals | `#about` |
-| F04 | Skills by category with progress bars | `#skills` |
-| F05 | Education, experience, internships, certifications | `#journey` |
-| F06 | At least 3 projects with description, stack, GitHub and live links | `#projects` |
-| F07 | Email, LinkedIn, GitHub, Facebook, Twitter, Instagram, contact form | `#contact` |
-| F08 | Color scheme, typography, smooth scroll, hover effects | `css/style.css` |
-| F09 | Mobile, tablet and desktop support | media queries |
+| ID  | Feature                                                             | Where it lives      |
+| --- | ------------------------------------------------------------------- | ------------------- |
+| F01 | Organized, reusable structure                                       | folder layout above |
+| F02 | Hero: name, title, photo, AI-written intro, CTA buttons             | `#home`             |
+| F03 | About: introduction, background, interests, goals                   | `#about`            |
+| F04 | Skills by category with progress bars                               | `#skills`           |
+| F05 | Education, experience, internships, certifications                  | `#education`        |
+| F06 | At least 3 projects with description, stack, GitHub and live links  | `#projects`         |
+| F07 | Email, LinkedIn, GitHub, Facebook, Twitter, Instagram, contact form | `#contact`          |
+| F08 | Color scheme, typography, smooth scroll, hover effects              | `css/style.css`     |
+| F09 | Mobile, tablet and desktop support                                  | media queries       |
 
 ## How the code works
 
@@ -79,10 +79,12 @@ Keep all of these working when changing anything.
 - [ ] Fill in education, experience and internship details
 - [ ] Confirm CCNA and training entries, with issuer and year
 - [ ] Replace sample projects and their links
-- [ ] Add real social profile URLs (currently site home pages)
+- [ ] Added real social profile URLs (where necessary)
 - [ ] Confirm skill levels
 - [ ] Update `assets/Kawsar_Ahmed_CV.pdf` whenever portfolio details change
-- [ ] Deploy to GitHub Pages, Netlify or Vercel
+- [ ] Deployed to GitHub Pages, Netlify or Vercel
+- [ ] Netlify Link : https://personal-portfolio-kawsar.netlify.app/
+- [ ] GitHub Link : https://github.com/KawsarShajib/personal-portfolio-simple
 
 ## Working agreements
 
