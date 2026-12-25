@@ -285,6 +285,10 @@ section {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
+#journey .three {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 2rem;
+}
 .card {
   background: var(--card);
   border: 1px solid var(--edge);
@@ -516,16 +520,27 @@ footer {
 }
 /* Tablet */
 @media (max-width: 900px) {
-  .three {
+  .three,
+  #journey .three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #journey .three {
+    grid-auto-flow: dense;
+  }
+  #journey .three > :nth-child(2) {
+    grid-column: 1 / -1;
   }
 }
 /* Mobile */
 @media (max-width: 700px) {
   .hero,
   .grid,
-  .three {
+  .three,
+  #journey .three {
     grid-template-columns: minmax(0, 1fr);
+  }
+  #journey .three > :nth-child(2) {
+    grid-column: auto;
   }
   .hero {
     padding-block: 3rem;

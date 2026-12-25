@@ -23,3 +23,12 @@ Open index.html in a browser.
 
 ## Publish
 Upload the folder to GitHub Pages, Netlify or Vercel.
+
+## Bonus Features
+1. Dark/Light Mode
+2. Download CV Button
+3. Animated Skills Section
+4. Project Filtering
+5. Custom Cursor Animation
+6. Scroll Animations
+7. AI-Powered Bio Generation

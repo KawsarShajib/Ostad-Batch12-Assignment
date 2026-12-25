@@ -81,7 +81,7 @@ Keep all of these working when changing anything.
 - [ ] Replace sample projects and their links
 - [ ] Add real social profile URLs (currently site home pages)
 - [ ] Confirm skill levels
-- [ ] Replace placeholder draft `assets/Kawsar_Ahmed_CV.pdf` with final CV
+- [ ] Update `assets/Kawsar_Ahmed_CV.pdf` whenever portfolio details change
 - [ ] Deploy to GitHub Pages, Netlify or Vercel
 
 ## Working agreements
