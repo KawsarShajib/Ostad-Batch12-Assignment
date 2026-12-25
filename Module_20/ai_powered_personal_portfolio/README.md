@@ -3,8 +3,8 @@
 ## Structure
     index.html      content and sections
     css/style.css   theme and responsive layout
-    js/script.js    theme toggle, menu, skill bars, contact form
-    assets/         images (add profile.jpg)
+    js/script.js    theme toggle, menu, skill bars, project filters, contact form
+    assets/         images (profile.jpg) and downloadable CV (Kawsar_Ahmed_CV.pdf)
 
 ## Run
 Open index.html in a browser.
@@ -15,6 +15,7 @@ Open index.html in a browser.
 3. Replace the sample projects and their GitHub and live links.
 4. Add your social profile URLs.
 5. Adjust skill levels (data-level) to honest values.
+6. Replace assets/Kawsar_Ahmed_CV.pdf with your final CV PDF.
 
 ## Alternate bios (AI-written)
 - FullStack developer and designer turning ideas into clear, working web apps.

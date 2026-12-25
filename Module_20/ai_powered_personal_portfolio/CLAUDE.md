@@ -16,7 +16,7 @@ A single-page personal portfolio for **Kawsar Ahmed Shajib**, a FullStack web de
     index.html      all content and sections
     css/style.css   theme tokens, layout, responsive rules
     js/script.js    theme toggle, mobile menu, skill bars, contact form, footer year
-    assets/         images (profile.jpg goes here)
+    assets/         images (profile.jpg) and Kawsar_Ahmed_CV.pdf
     README.md       setup and submission notes for humans
 
 ## Running and checking
@@ -47,7 +47,11 @@ Keep all of these working when changing anything.
 
 **Navigation.** `#menu` is hidden on desktop. At 700px and below it toggles the `open` class on `#nav` and updates `aria-expanded`. Clicking a nav link closes the menu.
 
-**Skill bars.** Each `<label data-level="0-100">` gets a `.bar` element added by `script.js`. To add a skill, add one label; do not hand-write bar markup.
+**Skill bars.** Each `<label data-level="0-100">` inside `#skills` is enhanced by `script.js` with a label row, an animated percentage readout, and a `.bar` progressbar (`role="progressbar"`). When `#skills` scrolls into view, cards rise in and bars fill with a staggered animation (and subtle sheen) using `IntersectionObserver`, falling back to static bars when `prefers-reduced-motion: reduce` is enabled. To add a skill, add one label; do not hand-write bar markup.
+
+**Project filtering.** `script.js` reads each `article.card`'s optional `data-tags` (or `.stack` text, comma-separated) and injects filter buttons plus a live result count above the project grid. Clicking a filter toggles `hidden` on non-matching cards and updates `aria-pressed`.
+
+**Download CV.** The hero `#download-cv` button links directly to `assets/Kawsar_Ahmed_CV.pdf` with the `download` attribute so browsers download the PDF with no server or external library. Replace that PDF file to update the CV. `script.js` adds brief non-blocking button feedback on click.
 
 **Contact form.** Submitting builds a `mailto:` link. Nothing is sent by the site itself, so never show a "Message sent" confirmation. If a form service is added later, handle both success and failure.
 
@@ -77,6 +81,7 @@ Keep all of these working when changing anything.
 - [ ] Replace sample projects and their links
 - [ ] Add real social profile URLs (currently site home pages)
 - [ ] Confirm skill levels
+- [ ] Replace placeholder draft `assets/Kawsar_Ahmed_CV.pdf` with final CV
 - [ ] Deploy to GitHub Pages, Netlify or Vercel
 
 ## Working agreements
